@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "topology-responses"
+version = "1.0.0.dev0"
+description = "Model-independent tree-native Responses protocol primitives"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Topology Responses contributors"}]
+keywords = ["responses-api", "tree", "protocol", "sse"]
+
+[project.optional-dependencies]
+test = ["jsonschema>=4.20,<5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+topology_responses = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

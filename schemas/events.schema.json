@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://topology-responses.org/schemas/events.schema.json",
+  "title": "Topology Responses topology SSE event payloads",
+  "oneOf": [
+    {"$ref": "#/$defs/treeAdded"}, {"$ref": "#/$defs/nodeAdded"},
+    {"$ref": "#/$defs/nodeDelta"}, {"$ref": "#/$defs/nodeDone"},
+    {"$ref": "#/$defs/treeDone"}
+  ],
+  "$defs": {
+    "treeAdded": {"type": "object", "required": ["type", "sequence_number", "tree_id"], "properties": {"type": {"const": "response.topology.tree.added"}, "sequence_number": {"type": "integer", "minimum": 0}, "tree_id": {"type": "string"}}, "additionalProperties": false},
+    "nodeAdded": {"type": "object", "required": ["type", "sequence_number", "tree_id", "node"], "properties": {"type": {"const": "response.topology.node.added"}, "sequence_number": {"type": "integer", "minimum": 0}, "tree_id": {"type": "string"}, "node": {"type": "object", "required": ["id", "parent_id", "item_id"], "properties": {"id": {"type": "string"}, "parent_id": {"type": ["string", "null"]}, "item_id": {"type": "string"}}, "additionalProperties": false}}, "additionalProperties": false},
+    "nodeDelta": {"type": "object", "required": ["type", "sequence_number", "tree_id", "node_id", "delta"], "properties": {"type": {"const": "response.topology.node.delta"}, "sequence_number": {"type": "integer", "minimum": 0}, "tree_id": {"type": "string"}, "node_id": {"type": "string"}, "delta": {"type": "string"}}, "additionalProperties": false},
+    "nodeDone": {"type": "object", "required": ["type", "sequence_number", "tree_id", "node_id"], "properties": {"type": {"const": "response.topology.node.done"}, "sequence_number": {"type": "integer", "minimum": 0}, "tree_id": {"type": "string"}, "node_id": {"type": "string"}}, "additionalProperties": false},
+    "treeDone": {"type": "object", "required": ["type", "sequence_number", "tree_id", "tree"], "properties": {"type": {"const": "response.topology.tree.done"}, "sequence_number": {"type": "integer", "minimum": 0}, "tree_id": {"type": "string"}, "tree": {"$ref": "topology.schema.json#/$defs/outputTree"}}, "additionalProperties": false}
+  }
+}

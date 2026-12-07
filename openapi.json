@@ -1,0 +1,12 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Topology Responses extension", "version": "1.0-draft", "description": "Informative integration sketch; standard Responses semantics and fields are inherited from the official API reference."},
+  "paths": {"/responses": {"post": {
+    "operationId": "createResponse",
+    "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "./schemas/request.schema.json"}}}},
+    "responses": {"200": {"description": "Responses response or SSE stream", "content": {
+      "application/json": {"schema": {"$ref": "./schemas/response.schema.json"}},
+      "text/event-stream": {"schema": {"type": "string"}, "description": "Standard Responses SSE events and topology events; see schemas/events.schema.json."}
+    }}}
+  }}}
+}

@@ -1,0 +1,19 @@
+# Specification ambiguities and implementation choices
+
+This implementation treats `protocol/Topology-Responses-1.0-Draft.md` as the sole normative source. The points below are not protocol amendments. They record underspecified areas and the local behavior needed for a usable reference implementation.
+
+| Topic | What the draft leaves open | Reference behavior |
+|---|---|---|
+| Context tree envelope | The example includes `input_index`, but the formal Tree object includes `id`; it does not say whether Context Trees have an `id` or whether every text content part must be covered. | Context Tree schema follows the concrete example: `input_index` and `nodes`, no tree `id`. The Treeizer handles one text string/content index at a time. |
+| Provided contexts | It does not state whether `trees` must cover every input message exactly once, how non-text blocks are represented, or whether unused source bytes may be omitted. | Validator checks each supplied tree structurally; applications must enforce input coverage. Text spans are half-open UTF-8 byte offsets. |
+| Treeizer algorithm | “Parse document structure” and “useful hierarchy” have no required grammar or threshold. | The default Treeizer recognizes Markdown heading lines and otherwise makes ordered byte-bounded chunks. It never edits source text and verifies exact DFS reconstruction. Replace the heuristic for other formats. |
+| Output item ordering | The draft specifies first-use order. | Item IDs and output indices are caller/runtime supplied. |
+| Context mode fields | The draft describes `auto` and `provided`, but does not explicitly define whether `trees` is prohibited or required by JSON shape in either mode. | Schema accepts either shape; semantic handling is left to the implementation pending clarification. |
+| Item categories | The table maps actions to item types, but the protocol does not define how a model action marker is represented to a runtime. | Action markers remain outside serialized node content. The reference library accepts ordinary node/item associations and does not parse model tokens. |
+| Empty text events | The draft requires a content part and final projection, but does not specify whether a zero-length projection emits a delta event. | The adapter emits `content_part.added`, then text-done/content-part-done/item-done with empty text; it emits no empty delta. |
+| Interrupted streams | The draft allows a partial tree and valid available spans but does not define the exact partial-tree envelope or partial span emission. | The accumulator retains valid in-memory state and only validates final `text_span` at `tree.done`. It does not invent a partial finalization event. |
+| Standard event details | Standard Responses event schemas are referenced, not reproduced in full; their exact payloads evolve independently. | OpenAPI describes the endpoint and topology payload schemas. Standard Responses events remain governed by the linked official reference; the adapter emits the relevant standard text/item event shapes. |
+| Tree closure and completeness | `tree.done` says all nodes complete “on successful tree completion” without an explicit success flag in the event. | `tree.done` is treated as successful completion and requires every node to have `node.done`. Failure/incomplete lifecycle remains a standard response concern. |
+| Topology usage placement | An example puts structural counters under `response.topology.usage`; exact relationship to ordinary token `usage` is only described as independent. | The schema preserves that location and separates it from ordinary token usage. |
+
+These choices are implementation details, not additional wire fields or protocol mechanisms. The schema intentionally captures only fields present in the draft and leaves standard Responses fields extensible for compatibility.

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://topology-responses.org/schemas/request.schema.json",
+  "title": "Topology extension on a Responses request",
+  "description": "Validates the topology field only. Validate standard fields against the applicable Responses API schema.",
+  "type": "object",
+  "properties": {"topology": {"$ref": "topology.schema.json#/$defs/requestExtension"}}
+}
